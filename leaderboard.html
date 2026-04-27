@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CodeQuest — Leaderboard</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.lb-full { display:grid; grid-template-columns:1.6fr 1fr; gap:2rem; align-items:start; }
+.lb-tabs { display:flex; gap:0; border-bottom:1px solid var(--border); margin-bottom:1.5rem; }
+.lb-tab { padding:.55rem 1.2rem; font-family:"Syne",sans-serif; font-size:.82rem; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; transition:all .2s; }
+.lb-tab.active { color:var(--teal); border-bottom-color:var(--teal); }
+.lb-table-full { background:var(--surface2); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.lb-head { background:var(--surface3); border-bottom:1px solid var(--border); padding:.72rem 1.2rem; display:flex; align-items:center; justify-content:space-between; }
+.lb-head-title { font-family:"Syne",sans-serif; font-size:.86rem; font-weight:700; color:var(--ink); }
+.top3-row { display:flex; justify-content:center; gap:1rem; margin-bottom:2rem; flex-wrap:wrap; }
+.top3-card { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:1.5rem 1rem; text-align:center; width:150px; transition:transform .2s; }
+.top3-card:hover { transform:translateY(-4px); }
+.top3-card.rank1 { border-color:rgba(245,166,35,.3); background:rgba(245,166,35,.03); }
+.top3-card.rank2 { border-color:rgba(158,165,192,.25); }
+.top3-card.rank3 { border-color:rgba(192,120,0,.25); }
+.top3-av { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"Syne",sans-serif; font-weight:700; font-size:.95rem; margin:0 auto .7rem; }
+.top3-num { font-family:"Syne",sans-serif; font-size:1.4rem; font-weight:800; margin-bottom:.3rem; }
+.top3-name { font-family:"Syne",sans-serif; font-size:.8rem; font-weight:700; color:var(--ink); margin-bottom:.2rem; }
+.top3-xp { font-size:.72rem; color:var(--teal); font-family:"Syne",sans-serif; font-weight:600; }
+@media(max-width:900px){ .lb-full{grid-template-columns:1fr;} .top3-row{gap:.7rem;} }
+</style>
+</head>
+<body>
+<!-- XP POPUP -->
+<div class="xp-popup" id="xpPopup">+50 XP</div>
+
+<!-- LEVEL UP OVERLAY -->
+<div class="lvl-overlay" id="lvlOverlay">
+  <div class="lvl-card">
+    <div class="lvl-badge" id="lvlNum">2</div>
+    <div class="lvl-title">Level Up!</div>
+    <div class="lvl-sub">You reached a new level. Keep pushing!</div>
+    <button class="btn-p" onclick="closeLvl()">Continue Quest</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="nav-brand-text">Code<span>Quest</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="quests.html">Quests</a></li>
+    <li><a href="leaderboard.html">Leaderboard</a></li>
+    <li><a href="platform.html">Platform</a></li>
+    <li><a href="team.html">Team</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-pill xp"><div class="dot"></div><span id="navXP">0</span> XP</div>
+    <div class="nav-pill str"><div class="dot"></div><span id="navStreak">0</span>d streak</div>
+    <button class="btn-nav" onclick="claimDaily()">Daily XP</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-eyebrow">// leaderboard.live</div>
+      <h1 class="page-title">How do you <span>rank?</span></h1>
+      <p class="page-desc">Compete with fellow learners, earn XP from quests, and rise through the ranks. Updated every few seconds.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+
+      <!-- Top 3 podium -->
+      <div class="eyebrow fi" style="margin-bottom:1rem;">// top_performers</div>
+      <div class="top3-row" id="top3Row"></div>
+
+      <div class="lb-full">
+        <div>
+          <div class="lb-tabs">
+            <div class="lb-tab active" onclick="switchTab('weekly',this)">This Week</div>
+            <div class="lb-tab" onclick="switchTab('alltime',this)">All Time</div>
+            <div class="lb-tab" onclick="switchTab('friends',this)">Friends</div>
+          </div>
+          <div class="lb-table-full">
+            <div class="lb-head">
+              <span class="lb-head-title" id="lbTabTitle">Top Learners This Week</span>
+              <button class="lb-refresh" onclick="shuffleLB()">Refresh</button>
+            </div>
+            <div id="lbRows"></div>
+          </div>
+        </div>
+
+        <!-- user panel -->
+        <div class="user-panel fi">
+          <div class="up-avatar">YO</div>
+          <div class="up-name">You</div>
+          <div class="up-level">Level <span id="upLevel">1</span> Coder</div>
+          <div class="up-xp-row"><span class="lbl">XP Progress</span><span class="val"><span id="upXP">0</span> / <span id="upMax">200</span></span></div>
+          <div class="up-xp-track"><div class="up-xp-fill" id="upFill" style="width:0%"></div></div>
+          <div class="up-stats">
+            <div class="up-stat"><div class="up-stat-val" id="upQD">0</div><div class="up-stat-lbl">Quests Done</div></div>
+            <div class="up-stat"><div class="up-stat-val" id="upSt">0</div><div class="up-stat-lbl">Day Streak</div></div>
+            <div class="up-stat"><div class="up-stat-val" id="upRk">#7</div><div class="up-stat-lbl">Your Rank</div></div>
+            <div class="up-stat"><div class="up-stat-val" id="upBg">0</div><div class="up-stat-lbl">Badges</div></div>
+          </div>
+          <button class="up-claim" onclick="claimDaily()">Claim Daily Bonus XP</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="fl">Code<span>Quest</span></div>
+  <div class="fn">Presented by Team 2 &middot; Gamified Coding Learning Platform</div>
+  <div style="display:flex;align-items:center;gap:.5rem;font-size:.74rem;color:var(--faint);">
+    <span>Aligned with</span><span class="sdg3">SDG 3</span>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+const AVC = ['a1','a2','a3','a4','a5','a6'];
+
+function renderTop3() {
+  const sorted = [...LB_DATA, {name:"You",av:"YO",avc:"you",xp:S.xp,streak:S.streak,isYou:true}]
+    .sort((a,b)=>b.xp-a.xp).slice(0,3);
+  const medals = ['#f5a623','#9ea5c0','#c07800'];
+  const row = document.getElementById('top3Row');
+  row.innerHTML = '';
+  sorted.forEach((p,i) => {
+    const card = document.createElement('div');
+    card.className = `top3-card rank${i+1} fi`;
+    card.innerHTML = `
+      <div class="top3-av ${p.avc}" style="background:${i===0?'rgba(245,166,35,.15)':i===1?'rgba(158,165,192,.1)':'rgba(192,120,0,.1)'};color:${medals[i]};border:2px solid ${medals[i]}33;">${p.av}</div>
+      <div class="top3-num" style="color:${medals[i]}">${i+1}</div>
+      <div class="top3-name">${p.name}</div>
+      <div class="top3-xp">${p.xp} XP &middot; ${p.streak}d</div>`;
+    row.appendChild(card);
+    obs.observe(card);
+  });
+}
+
+function switchTab(type, el) {
+  document.querySelectorAll('.lb-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const titles = {weekly:'Top Learners This Week',alltime:'All Time Rankings',friends:'Friends Leaderboard'};
+  document.getElementById('lbTabTitle').textContent = titles[type];
+  if(type==='friends') showPopup('Invite friends to see them here!');
+  else renderLB();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderTop3();
+  setInterval(()=>{ renderTop3(); renderLB(); }, 9000);
+});
+</script>
+</body>
+</html>

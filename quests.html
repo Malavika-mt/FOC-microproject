@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CodeQuest — Quests</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;}
+.filter-btn{padding:.35rem .9rem;border-radius:50px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:"Syne",sans-serif;font-size:.76rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.filter-btn:hover,.filter-btn.active{background:var(--teal);color:#0d0f14;border-color:var(--teal);}
+.quest-grid-full{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+.quest-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.5rem;}
+.qs-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1rem;text-align:center;}
+.qs-val{font-family:"Syne",sans-serif;font-size:1.5rem;font-weight:800;color:var(--teal);}
+.qs-lbl{font-size:.72rem;color:var(--faint);margin-top:.15rem;}
+@media(max-width:900px){.quest-grid-full{grid-template-columns:1fr;}.quest-stats{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<!-- XP POPUP -->
+<div class="xp-popup" id="xpPopup">+50 XP</div>
+
+<!-- LEVEL UP OVERLAY -->
+<div class="lvl-overlay" id="lvlOverlay">
+  <div class="lvl-card">
+    <div class="lvl-badge" id="lvlNum">2</div>
+    <div class="lvl-title">Level Up!</div>
+    <div class="lvl-sub">You reached a new level. Keep pushing!</div>
+    <button class="btn-p" onclick="closeLvl()">Continue Quest</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="nav-brand-text">Code<span>Quest</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="quests.html">Quests</a></li>
+    <li><a href="leaderboard.html">Leaderboard</a></li>
+    <li><a href="platform.html">Platform</a></li>
+    <li><a href="team.html">Team</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-pill xp"><div class="dot"></div><span id="navXP">0</span> XP</div>
+    <div class="nav-pill str"><div class="dot"></div><span id="navStreak">0</span>d streak</div>
+    <button class="btn-nav" onclick="claimDaily()">Daily XP</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-eyebrow">// quest_tracker</div>
+      <h1 class="page-title">Your <span>Quests</span></h1>
+      <p class="page-desc">Complete coding challenges, earn XP, and build real health tech projects. Every quest is a step toward mastery.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+
+      <!-- Stats row -->
+      <div class="quest-stats">
+        <div class="qs-card fi"><div class="qs-val" id="upQD">0</div><div class="qs-lbl">Quests Done</div></div>
+        <div class="qs-card fi"><div class="qs-val" id="upXP">0</div><div class="qs-lbl">Total XP</div></div>
+        <div class="qs-card fi"><div class="qs-val" id="upSt">0</div><div class="qs-lbl">Day Streak</div></div>
+        <div class="qs-card fi"><div class="qs-val" id="upBg">0</div><div class="qs-lbl">Badges</div></div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterQuests('all',this)">All</button>
+        <button class="filter-btn" onclick="filterQuests('beginner',this)">Beginner</button>
+        <button class="filter-btn" onclick="filterQuests('intermediate',this)">Intermediate</button>
+        <button class="filter-btn" onclick="filterQuests('advanced',this)">Advanced</button>
+        <button class="filter-btn" onclick="filterQuests('completed',this)">Completed</button>
+      </div>
+
+      <div class="quest-grid-full" id="questGrid"></div>
+    </div>
+  </section>
+
+  <!-- XP claim banner -->
+  <section class="surf">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <div class="eyebrow">// daily_bonus</div>
+        <h3 style="font-family:Syne,sans-serif;font-weight:700;font-size:1.1rem;color:var(--ink);">Claim your daily XP boost</h3>
+        <p style="color:var(--muted);font-size:.85rem;margin-top:.25rem;">Log in every day to keep your streak alive and earn bonus XP.</p>
+      </div>
+      <button class="btn-p" onclick="claimDaily()">Claim +75 XP</button>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="fl">Code<span>Quest</span></div>
+  <div class="fn">Presented by Team 2 &middot; Gamified Coding Learning Platform</div>
+  <div style="display:flex;align-items:center;gap:.5rem;font-size:.74rem;color:var(--faint);">
+    <span>Aligned with</span><span class="sdg3">SDG 3</span>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderQuests('questGrid');
+  // patch panel to also update qs-card stats
+  const _up = updatePanel;
+  window.updatePanel = function() { _up(); };
+  updatePanel();
+});
+
+function filterQuests(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('#questGrid .quest-card');
+  cards.forEach(card => {
+    const badge = card.querySelector('.q-badge');
+    const done = card.classList.contains('completed');
+    if (type === 'all') card.style.display = '';
+    else if (type === 'completed') card.style.display = done ? '' : 'none';
+    else card.style.display = badge?.classList.contains(type) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

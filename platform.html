@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CodeQuest — Platform</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.pillar-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-top:2rem; }
+.pillar-card { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:2rem; transition:transform .22s; position:relative; overflow:hidden; }
+.pillar-card:hover { transform:translateY(-3px); }
+.pillar-card::before { content:""; position:absolute; top:0; left:0; width:3px; height:100%; }
+.pillar-card.lt::before { background:var(--teal); }
+.pillar-card.lr::before { background:var(--red); }
+.pillar-card.lg::before { background:var(--green); }
+.pillar-card.lb::before { background:var(--blue); }
+.pillar-card.wide { grid-column:span 2; display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:start; }
+.pillar-label { font-family:"JetBrains Mono",monospace; font-size:.65rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin-bottom:.4rem; }
+.pillar-card h3 { font-family:"Syne",sans-serif; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:.85rem; }
+.pillar-card ul { list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+.pillar-card ul li { color:var(--muted); font-size:.83rem; display:flex; align-items:flex-start; gap:.5rem; line-height:1.5; }
+.pillar-card ul li::before { content:""; width:4px; height:4px; border-radius:50%; background:var(--teal); margin-top:7px; flex-shrink:0; }
+.stat-list { display:flex; flex-direction:column; gap:.55rem; }
+.stat-row { display:flex; align-items:center; justify-content:space-between; background:var(--surface3); border:1px solid var(--border); border-radius:5px; padding:.5rem .75rem; font-size:.8rem; }
+.stat-k { color:var(--muted); } .stat-v { font-family:"Syne",sans-serif; font-weight:700; color:var(--ink); font-size:.78rem; }
+.tech-grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem; margin-top:2rem; }
+.tech-box { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:1.5rem; }
+.tech-box-title { font-family:"JetBrains Mono",monospace; font-size:.73rem; font-weight:600; color:var(--teal); margin-bottom:.85rem; padding-bottom:.5rem; border-bottom:1px solid var(--border); letter-spacing:.05em; }
+.tags { display:flex; flex-wrap:wrap; gap:.4rem; }
+@media(max-width:900px){ .pillar-grid{grid-template-columns:1fr;} .pillar-card.wide{grid-column:span 1;grid-template-columns:1fr;} .tech-grid3{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<!-- XP POPUP -->
+<div class="xp-popup" id="xpPopup">+50 XP</div>
+
+<!-- LEVEL UP OVERLAY -->
+<div class="lvl-overlay" id="lvlOverlay">
+  <div class="lvl-card">
+    <div class="lvl-badge" id="lvlNum">2</div>
+    <div class="lvl-title">Level Up!</div>
+    <div class="lvl-sub">You reached a new level. Keep pushing!</div>
+    <button class="btn-p" onclick="closeLvl()">Continue Quest</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="nav-brand-text">Code<span>Quest</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="quests.html">Quests</a></li>
+    <li><a href="leaderboard.html">Leaderboard</a></li>
+    <li><a href="platform.html">Platform</a></li>
+    <li><a href="team.html">Team</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-pill xp"><div class="dot"></div><span id="navXP">0</span> XP</div>
+    <div class="nav-pill str"><div class="dot"></div><span id="navStreak">0</span>d streak</div>
+    <button class="btn-nav" onclick="claimDaily()">Daily XP</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-eyebrow">// our_solution</div>
+      <h1 class="page-title">The <span>Platform</span></h1>
+      <p class="page-desc">Four carefully engineered pillars that make CodeQuest the most engaging coding + health education platform for students.</p>
+    </div>
+  </div>
+
+  <!-- SDG -->
+  <div class="sdg-bar">
+    <span class="sdg-lbl">Aligned with</span>
+    <span class="sdg-pill sp1">SDG 3 &mdash; Good Health</span>
+    <span class="sdg-pill sp2">SDG 4 &mdash; Quality Education</span>
+    <span class="sdg-pill sp3">SDG 9 &mdash; Innovation</span>
+  </div>
+
+  <!-- PILLARS -->
+  <section>
+    <div class="container">
+      <div class="eyebrow fi">// four_pillars</div>
+      <h2 class="sec-title fi">Built for engagement, built for impact</h2>
+      <p class="sec-desc fi">Every feature is designed to keep learners coming back &mdash; for the code and for their health.</p>
+      <div class="pillar-grid">
+        <div class="pillar-card lt fi">
+          <div class="pillar-label">// pillar_01</div>
+          <h3>Gamified Coding Curriculum</h3>
+          <ul>
+            <li>Interactive challenges with points, badges, and leaderboards</li>
+            <li>Progressive difficulty from beginner to advanced</li>
+            <li>Real-time feedback and achievement tracking</li>
+            <li>Daily quests and streak bonuses to drive habit formation</li>
+          </ul>
+        </div>
+        <div class="pillar-card lr fi">
+          <div class="pillar-label">// pillar_02</div>
+          <h3>Health &amp; Wellness Modules</h3>
+          <ul>
+            <li>Integrated lessons on nutrition, fitness, and mental health</li>
+            <li>Build real wellness apps as coding projects</li>
+            <li>Disease prevention through data analysis</li>
+            <li>WHO-aligned health indicators embedded in every module</li>
+          </ul>
+        </div>
+        <div class="pillar-card lt wide fi">
+          <div>
+            <div class="pillar-label">// pillar_03</div>
+            <h3>Interactive Learning Platform</h3>
+            <ul>
+              <li>Web and mobile app with engaging UI &amp; UX</li>
+              <li>Multiplayer challenges and collaborative projects</li>
+              <li>Personalized learning paths based on progress</li>
+              <li>Offline mode for low-connectivity environments</li>
+            </ul>
+          </div>
+          <div class="stat-list">
+            <div class="stat-row"><span class="stat-k">Platforms</span><span class="stat-v">Web &amp; Mobile</span></div>
+            <div class="stat-row"><span class="stat-k">Multiplayer</span><span class="stat-v">Real-time</span></div>
+            <div class="stat-row"><span class="stat-k">Learning paths</span><span class="stat-v">AI-personalized</span></div>
+            <div class="stat-row"><span class="stat-k">Availability</span><span class="stat-v">Online + Offline</span></div>
+            <div class="stat-row"><span class="stat-k">Target audience</span><span class="stat-v">Ages 12 &mdash; 22</span></div>
+          </div>
+        </div>
+        <div class="pillar-card lb fi">
+          <div class="pillar-label">// pillar_04</div>
+          <h3>Community &amp; Rewards</h3>
+          <ul>
+            <li>Peer learning networks and mentorship</li>
+            <li>Rewards system that incentivizes healthy behaviors</li>
+            <li>Certification upon course completion</li>
+            <li>Public profile and portfolio showcase</li>
+          </ul>
+        </div>
+        <div class="pillar-card lg fi">
+          <div class="pillar-label">// health_data_projects</div>
+          <h3>Build With Real Data</h3>
+          <ul>
+            <li>Code projects that analyze real health datasets</li>
+            <li>Build apps aligned with WHO health indicators</li>
+            <li>Connect tech skills directly to SDG 3 outcomes</li>
+            <li>Publish projects to your public portfolio</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="surf">
+    <div class="container">
+      <div class="eyebrow fi">// resources_required</div>
+      <h2 class="sec-title fi">Tools &amp; Tech Stack</h2>
+      <p class="sec-desc fi">A robust modern stack built for scale, performance, and cross-platform reach &mdash; exactly as planned.</p>
+      <div class="tech-grid3">
+        <div class="tech-box fi">
+          <div class="tech-box-title">// software</div>
+          <div class="tags">
+            <span class="tag t-te">Python</span>
+            <span class="tag t-go">JavaScript</span>
+            <span class="tag t-bl">React</span>
+            <span class="tag t-te">Node.js</span>
+            <span class="tag t-pu">Unity / Unreal</span>
+            <span class="tag t-gr">Cloud Database</span>
+          </div>
+        </div>
+        <div class="tech-box fi">
+          <div class="tech-box-title">// hardware</div>
+          <div class="tags">
+            <span class="tag t-bl">Hosting Servers</span>
+            <span class="tag t-go">Mobile Devices</span>
+            <span class="tag t-pu">Cloud Infrastructure</span>
+          </div>
+        </div>
+        <div class="tech-box fi">
+          <div class="tech-box-title">// external_support</div>
+          <div class="tags">
+            <span class="tag t-bl">Educational Institutions</span>
+            <span class="tag t-re">Health Organizations</span>
+            <span class="tag t-go">Coding Bootcamps</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTCOMES -->
+  <section>
+    <div class="container">
+      <div class="eyebrow fi">// expected_outcomes</div>
+      <h2 class="sec-title fi">Measurable impact from day one</h2>
+      <div class="card-grid-4" style="margin-top:2rem;">
+        <div class="surface-card fi" style="text-align:center;">
+          <div id="cnt1" style="font-family:Syne,sans-serif;font-size:1.8rem;font-weight:800;color:var(--teal);margin-bottom:.3rem;">0x</div>
+          <div style="color:var(--muted);font-size:.78rem;line-height:1.5;">Increased student engagement &amp; retention</div>
+        </div>
+        <div class="surface-card fi" style="text-align:center;">
+          <div style="font-family:Syne,sans-serif;font-size:1.8rem;font-weight:800;color:var(--teal);margin-bottom:.3rem;">All Ages</div>
+          <div style="color:var(--muted);font-size:.78rem;line-height:1.5;">Improved coding skills &amp; digital literacy</div>
+        </div>
+        <div class="surface-card fi" style="text-align:center;">
+          <div id="cnt2" style="font-family:Syne,sans-serif;font-size:1.8rem;font-weight:800;color:var(--teal);margin-bottom:.3rem;">0%</div>
+          <div style="color:var(--muted);font-size:.78rem;line-height:1.5;">Greater adoption of healthy lifestyle practices</div>
+        </div>
+        <div class="surface-card fi" style="text-align:center;">
+          <div style="font-family:Syne,sans-serif;font-size:1.8rem;font-weight:800;color:var(--teal);margin-bottom:.3rem;">SDG 3</div>
+          <div style="color:var(--muted);font-size:.78rem;line-height:1.5;">Positive impact on health literacy through tech</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="fl">Code<span>Quest</span></div>
+  <div class="fn">Presented by Team 2 &middot; Gamified Coding Learning Platform</div>
+  <div style="display:flex;align-items:center;gap:.5rem;font-size:.74rem;color:var(--faint);">
+    <span>Aligned with</span><span class="sdg3">SDG 3</span>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+</body>
+</html>

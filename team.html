@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CodeQuest — Team</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.team-grid-full { display:flex; justify-content:center; gap:1.4rem; flex-wrap:wrap; margin-top:2.5rem; }
+.team-card-full { background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:2.2rem 1.8rem; text-align:center; width:200px; transition:transform .25s, border-color .25s; }
+.team-card-full:hover { transform:translateY(-6px); border-color:rgba(25,196,178,.3); box-shadow:0 12px 32px rgba(0,0,0,.3); }
+.av-lg { width:80px; height:80px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; font-family:"Syne",sans-serif; font-size:1.3rem; font-weight:700; }
+.av-lg.a1{background:rgba(25,196,178,.12);color:var(--teal);border:3px solid rgba(25,196,178,.3);}
+.av-lg.a2{background:var(--blue-bg);color:var(--blue);border:3px solid rgba(79,143,255,.3);}
+.av-lg.a3{background:var(--red-bg);color:var(--red);border:3px solid rgba(255,107,138,.3);}
+.av-lg.a4{background:var(--gold-bg);color:var(--gold);border:3px solid rgba(245,166,35,.3);}
+.av-lg.a5{background:rgba(176,127,255,.1);color:#b07fff;border:3px solid rgba(176,127,255,.3);}
+.tm-name { font-family:"Syne",sans-serif; font-size:.95rem; font-weight:800; color:var(--ink); margin-bottom:.2rem; }
+.tm-role { color:var(--teal); font-size:.76rem; font-weight:600; font-family:"Syne",sans-serif; margin-bottom:.5rem; }
+.tm-skills { display:flex; flex-wrap:wrap; gap:.3rem; justify-content:center; }
+.tm-skill { font-size:.65rem; padding:.12rem .45rem; border-radius:3px; border:1px solid var(--border2); color:var(--muted); }
+.mission-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-top:2rem; }
+@media(max-width:900px){ .mission-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<!-- XP POPUP -->
+<div class="xp-popup" id="xpPopup">+50 XP</div>
+
+<!-- LEVEL UP OVERLAY -->
+<div class="lvl-overlay" id="lvlOverlay">
+  <div class="lvl-card">
+    <div class="lvl-badge" id="lvlNum">2</div>
+    <div class="lvl-title">Level Up!</div>
+    <div class="lvl-sub">You reached a new level. Keep pushing!</div>
+    <button class="btn-p" onclick="closeLvl()">Continue Quest</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="index.html">
+    <div class="nav-brand-text">Code<span>Quest</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="quests.html">Quests</a></li>
+    <li><a href="leaderboard.html">Leaderboard</a></li>
+    <li><a href="platform.html">Platform</a></li>
+    <li><a href="team.html">Team</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-pill xp"><div class="dot"></div><span id="navXP">0</span> XP</div>
+    <div class="nav-pill str"><div class="dot"></div><span id="navStreak">0</span>d streak</div>
+    <button class="btn-nav" onclick="claimDaily()">Daily XP</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <div class="container">
+      <div class="page-eyebrow">// meet_the_builders</div>
+      <h1 class="page-title"><span>Team 2</span></h1>
+      <p class="page-desc">Five builders united by a mission: make coding education engaging, accessible, and health-aware for every student.</p>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <section>
+    <div class="container" style="text-align:center;">
+      <div class="eyebrow fi">// the_people</div>
+      <h2 class="sec-title fi">The people behind CodeQuest</h2>
+      <div class="team-grid-full">
+        <div class="team-card-full fi">
+          <div class="av-lg a1">MM</div>
+          <div class="tm-name">Malavika MT</div>
+          <div class="tm-role">Full Stack Dev</div>
+          <div class="tm-skills">
+            <span class="tm-skill">React</span>
+            <span class="tm-skill">Node.js</span>
+            <span class="tm-skill">Python</span>
+          </div>
+        </div>
+        <div class="team-card-full fi">
+          <div class="av-lg a2">IB</div>
+          <div class="tm-name">Ishitha Benny</div>
+          <div class="tm-role">UI / UX Design</div>
+          <div class="tm-skills">
+            <span class="tm-skill">Figma</span>
+            <span class="tm-skill">CSS</span>
+            <span class="tm-skill">Prototyping</span>
+          </div>
+        </div>
+        <div class="team-card-full fi">
+          <div class="av-lg a3">M</div>
+          <div class="tm-name">Meenakshy</div>
+          <div class="tm-role">Health Modules</div>
+          <div class="tm-skills">
+            <span class="tm-skill">SDG 3</span>
+            <span class="tm-skill">Curriculum</span>
+            <span class="tm-skill">Research</span>
+          </div>
+        </div>
+        <div class="team-card-full fi">
+          <div class="av-lg a4">IJ</div>
+          <div class="tm-name">Ivana Jerin</div>
+          <div class="tm-role">Game Engineer</div>
+          <div class="tm-skills">
+            <span class="tm-skill">Unity</span>
+            <span class="tm-skill">C#</span>
+            <span class="tm-skill">Gamification</span>
+          </div>
+        </div>
+        <div class="team-card-full fi">
+          <div class="av-lg a5">HN</div>
+          <div class="tm-name">Hasna E N</div>
+          <div class="tm-role">Data &amp; Backend</div>
+          <div class="tm-skills">
+            <span class="tm-skill">Python</span>
+            <span class="tm-skill">SQL</span>
+            <span class="tm-skill">APIs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="surf">
+    <div class="container">
+      <div class="eyebrow fi">// our_mission</div>
+      <h2 class="sec-title fi">What drives us</h2>
+      <p class="sec-desc fi">We believe education should be joyful, meaningful, and impactful. CodeQuest is our answer.</p>
+      <div class="mission-grid">
+        <div class="surface-card fi" style="border-left:3px solid var(--teal);">
+          <div style="font-family:JetBrains Mono,monospace;font-size:.68rem;color:var(--teal);margin-bottom:.5rem;letter-spacing:.06em;">// why_we_build</div>
+          <h3 style="font-family:Syne,sans-serif;font-size:.98rem;font-weight:700;color:var(--ink);margin-bottom:.7rem;">Education that sticks</h3>
+          <p style="color:var(--muted);font-size:.83rem;line-height:1.65;">We saw friends drop out of coding courses. We saw health education ignored in STEM. We decided to build the platform we wished existed &mdash; one that respects learners' time and intelligence.</p>
+        </div>
+        <div class="surface-card fi" style="border-left:3px solid var(--blue);">
+          <div style="font-family:JetBrains Mono,monospace;font-size:.68rem;color:var(--blue);margin-bottom:.5rem;letter-spacing:.06em;">// sdg_alignment</div>
+          <h3 style="font-family:Syne,sans-serif;font-size:.98rem;font-weight:700;color:var(--ink);margin-bottom:.7rem;">Technology for good</h3>
+          <p style="color:var(--muted);font-size:.83rem;line-height:1.65;">SDG 3 (Good Health and Well-being) guided every design decision. We believe technology education is one of the most powerful levers for improving health outcomes at scale.</p>
+        </div>
+        <div class="surface-card fi" style="border-left:3px solid var(--green);">
+          <div style="font-family:JetBrains Mono,monospace;font-size:.68rem;color:var(--green);margin-bottom:.5rem;letter-spacing:.06em;">// target_impact</div>
+          <h3 style="font-family:Syne,sans-serif;font-size:.98rem;font-weight:700;color:var(--ink);margin-bottom:.7rem;">Students first, always</h3>
+          <p style="color:var(--muted);font-size:.83rem;line-height:1.65;">Every feature was designed with school and college students in mind. Gamified, forgiving, encouraging &mdash; CodeQuest meets learners where they are and takes them where they want to go.</p>
+        </div>
+        <div class="surface-card fi" style="border-left:3px solid var(--gold);">
+          <div style="font-family:JetBrains Mono,monospace;font-size:.68rem;color:var(--gold);margin-bottom:.5rem;letter-spacing:.06em;">// what_is_next</div>
+          <h3 style="font-family:Syne,sans-serif;font-size:.98rem;font-weight:700;color:var(--ink);margin-bottom:.7rem;">What comes next</h3>
+          <p style="color:var(--muted);font-size:.83rem;line-height:1.65;">We're expanding the quest library, adding mentor matching, and partnering with health organizations to validate our curriculum. Version 2.0 brings AI-powered learning paths for every student.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="text-align:center;padding:5rem 3.5rem;">
+    <div class="container">
+      <div class="eyebrow">// join_us</div>
+      <h2 class="sec-title" style="margin:0 auto .7rem;">Ready to start your quest?</h2>
+      <p class="sec-desc" style="margin:0 auto 2rem;">Join CodeQuest and become part of the next generation of health-aware coders.</p>
+      <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-p" onclick="claimDaily()">Get Early Access &rarr;</button>
+        <button class="btn-outline" onclick="location.href='quests.html'">Browse Quests</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="fl">Code<span>Quest</span></div>
+  <div class="fn">Presented by Team 2 &middot; Gamified Coding Learning Platform</div>
+  <div style="display:flex;align-items:center;gap:.5rem;font-size:.74rem;color:var(--faint);">
+    <span>Aligned with</span><span class="sdg3">SDG 3</span>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+</body>
+</html>
